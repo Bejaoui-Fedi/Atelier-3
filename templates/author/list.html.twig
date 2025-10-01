@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des auteurs{% endblock %}
+
+{% block body %}
+    <h1>Liste des auteurs</h1>
+
+    {% if authors is defined and authors is not empty %}
+        <ul>
+            {% for author in authors %}
+                <li>
+                    <img src="{{ author.picture }}" alt="{{ author.username }}" width="100">
+                    <strong>{{ author.username|upper }}</strong><br>
+                    Email : {{ author.email }}<br>
+                    Nombre de livres : {{ author.nb_books }}<br>
+                    <a href="{{ path('app_author_details', {id: author.id}) }}">Détails</a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <p><strong>Nombre d’auteurs :</strong> {{ authors|length }}</p>
+        <p><strong>Total des livres :</strong> 
+            {{ authors|map(a => a.nb_books)|reduce((carry, v) => carry + v) }}
+        </p>
+    {% else %}
+        <p>Aucun auteur trouvé.</p>
+    {% endif %}
+{% endblock %}
